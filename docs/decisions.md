@@ -221,3 +221,26 @@ a full run (`python -m cigd all`, as in `make all` and `make smoke`) writes
 which is git-ignored. A test (`tests/test_run_log.py`) checks that a stage run leaves an
 existing run log byte for byte unchanged, and the committed clean-room run log was
 confirmed unchanged by its git hash.
+
+## 2026-12-28: exploratory design ablation
+
+The `design_ablation` experiment shows what goes wrong without the conformed
+dimensions. Definitions were written in the change log of `docs/analysis_plan.md`
+before it ran. The author decided these points in review of the brief:
+
+- **Geography counts published trips, not valid trips.** `fact_trip` removes zones 264
+  and 265 by rule, so valid trips could never show an Unknown loss.
+- **The naive geography maps the five boroughs to New York City.** Joining borough names
+  to region names would match nothing and drop every trip, which no pipeline would keep.
+- **NYSERDA has no violations by construction**, because the forecaster's clock is the
+  release of label t. It is stated, not counted.
+- **Zero is claimed only where evidence exists.** TLC months before October 2023 are
+  reported as unverified, and weather rests on a single observation.
+- **Both readings of TLC's "two-month delay" are reported** (m + 2 and m + 3).
+- **Only C3 ridge under m + 2 is refitted.** The reference-date rule is the existing
+  secondary information set, and C1 reads no lagged external source.
+- **The stated lags are constants in the experiment module, not in `config/study.yaml`.** A
+  new configuration key would change the configuration hash recorded in
+  `docs/data_profile.md` and in the run log of the clean-room run.
+- **It is not in the default experiment order**, so `make all` does not run it. The
+  figure and the `design_ablation` paper numbers are produced only when its tables exist.
