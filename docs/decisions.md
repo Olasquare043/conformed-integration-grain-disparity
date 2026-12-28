@@ -244,3 +244,17 @@ before it ran. The author decided these points in review of the brief:
   `docs/data_profile.md` and in the run log of the clean-room run.
 - **It is not in the default experiment order**, so `make all` does not run it. The
   figure and the `design_ablation` paper numbers are produced only when its tables exist.
+
+## 2026-12-28: Open-Meteo revised the ERA5 values after the snapshot was frozen
+
+The full warehouse was rebuilt for the design ablation because no copy of it was left.
+The same Open-Meteo queries now return different values for every region (for example,
+346 of the 560 daily mean temperatures for New York City between 2022-12-19 and
+2024-06-30 changed, by at most 0.9 degrees C). The manifest keeps the checksums of the
+frozen files, which can no longer be downloaded. The registered results and committed
+outputs stay as they are.
+
+- **A fresh `make all` can no longer reproduce the weather-based tables exactly.** The
+  frozen weather files need to be archived with the paper if a copy can be found.
+- **The ablation refits the measured-lag rule as a control**, so its m + 2 result is
+  compared on the same weather. Nothing else in the ablation reads weather values.

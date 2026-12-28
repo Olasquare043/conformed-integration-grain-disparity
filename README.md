@@ -59,6 +59,21 @@ Add `QUIET=1` to any target to turn off progress bars. Run `make help` to list
 every stage. Each stage can also be run on its own with
 `uv run python -m cigd <stage>`.
 
+### Exploratory design ablation
+
+`design_ablation` compares the conformed design with what a pipeline without it would
+plausibly do: attach each price to the week printed on its label, map only the five
+boroughs to a region, and use sources before they were released. It is exploratory
+(defined in the change log of `docs/analysis_plan.md`) and is not part of `make all`. It
+reads the full warehouse, so run `make data warehouse` first, then:
+
+```bash
+uv run python -m cigd experiments --experiment design_ablation
+```
+
+It writes `results/tables/ablation_*.csv`. `make figures` and `make paper-numbers`
+include it once those tables exist.
+
 ## Runtime and disk space
 
 These figures come from the clean-room reproduction (see `docs/decisions.md`): a

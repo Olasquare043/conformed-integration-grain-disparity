@@ -7,12 +7,14 @@ import pandas as pd
 
 from cigd.config import StudyConfig
 from cigd.experiments.coarse_task import coarse_summary, run_coarse_task
+from cigd.experiments.design_ablation import ablation_summary, run_design_ablation
 from cigd.experiments.fine_task import fine_summary, run_fine_task
 from cigd.experiments.integration_cost import integration_summary, run_integration_cost
 from cigd.logging import get_logger
 
 logger = get_logger(__name__)
 
+# The order a full run uses. design_ablation is exploratory and runs only when named.
 EXPERIMENT_NAMES = ("integration_cost", "coarse", "fine")
 
 
@@ -52,15 +54,23 @@ def run_fine(config: StudyConfig) -> dict[str, Any]:
     return fine_summary(tables)
 
 
+def run_ablation(config: StudyConfig) -> dict[str, Any]:
+    """Run the exploratory design ablation and write its tables."""
+    tables = run_design_ablation(config)
+    write_tables(tables, config)
+    return ablation_summary(tables)
+
+
 EXPERIMENTS: dict[str, Callable[[StudyConfig], dict[str, Any]]] = {
     "integration_cost": run_integration,
     "coarse": run_coarse,
     "fine": run_fine,
+    "design_ablation": run_ablation,
 }
 
 
 def run_experiments(config: StudyConfig, selected: str | None) -> dict[str, Any]:
-    """Run the selected experiment, or all of them in order, and return a stage summary."""
+    """Run the selected experiment, or the default ones in order, and return a stage summary."""
     summary: dict[str, Any] = {}
     for name in [selected] if selected else EXPERIMENT_NAMES:
         logger.info("experiment %s", name)

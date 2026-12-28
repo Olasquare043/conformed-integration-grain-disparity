@@ -524,3 +524,11 @@ primary and secondary results. Only the m + 2 rule is refitted, with the same sp
 features, seed and penalty rule (alpha chosen again on 2022, as for each information
 set). The m + 3 rule is not refitted. C1 reads no lagged external source, so it is the same
 under every rule. The result is reported whatever its direction.
+
+*Amendment, 2026-12-28, before any full-profile ablation result was seen.* The full
+warehouse had to be rebuilt, and Open-Meteo now serves revised ERA5 values: all 16
+weather files differ from the frozen manifest for the same query. A C3 refit on the
+rebuilt warehouse is therefore not comparable with the published MAE. The measured-lag
+rule is refitted once on the same warehouse as a control, and the m + 2 rule is compared
+with that control. The reference-date comparison keeps to the two published values, which
+share the frozen weather. The counts in parts 1 to 3 do not use weather values.

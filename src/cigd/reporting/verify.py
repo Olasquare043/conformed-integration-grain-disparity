@@ -40,7 +40,7 @@ SKIPPED_TABLES = {
     "warehouse_build_steps",
 }
 # Tables compared with the numeric tolerance; every other table is compared exactly.
-TOLERANT_PREFIXES = ("coarse_", "fine_")
+TOLERANT_PREFIXES = ("coarse_", "fine_", "ablation_availability_accuracy")
 
 
 def committed_text(reference: str, relative_path: str) -> str | None:

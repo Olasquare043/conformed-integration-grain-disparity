@@ -14,7 +14,7 @@ from dotenv import load_dotenv
 from rich.table import Table
 
 from cigd.config import PROFILES, REPOSITORY_ROOT, StudyConfig, load_config
-from cigd.experiments.run import EXPERIMENT_NAMES, run_experiments
+from cigd.experiments.run import EXPERIMENTS, run_experiments
 from cigd.figures.run import draw_figures
 from cigd.ingest.run import DOWNLOADERS, download_sources
 from cigd.ingest.source_check import cached_file, check_all_sources
@@ -208,7 +208,7 @@ def parse_arguments(argv: list[str] | None) -> argparse.Namespace:
         "--reference", default="HEAD", help="verify stage: git reference to compare with"
     )
     parser.add_argument(
-        "--experiment", choices=EXPERIMENT_NAMES, help="experiments stage: one experiment only"
+        "--experiment", choices=list(EXPERIMENTS), help="experiments stage: one experiment only"
     )
     return parser.parse_args(argv)
 
