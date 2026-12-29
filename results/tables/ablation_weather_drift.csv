@@ -1,0 +1,177 @@
+comparison,region_code,variable,statistic,first_day,last_day,days_compared,days_changed,mean_absolute_change,mean_absolute_change_on_changed_days,max_absolute_change,first_changed_date,last_changed_date,old_value,new_value,summary_change
+daily,albany,temperature_2m_max,daily value,2022-12-19,2024-06-30,560,162,0.0777,0.2685,2.4,2022-12-19,2024-06-29,,,
+daily,albany,temperature_2m_min,daily value,2022-12-19,2024-06-30,560,357,0.3118,0.4891,3.6,2022-12-20,2024-06-30,,,
+daily,albany,temperature_2m_mean,daily value,2022-12-19,2024-06-30,560,402,0.1162,0.1619,0.8,2022-12-19,2024-06-30,,,
+daily,albany,precipitation_sum,daily value,2022-12-19,2024-06-30,560,176,0.2614,0.8318,4.8,2022-12-22,2024-06-30,,,
+daily,albany,snowfall_sum,daily value,2022-12-19,2024-06-30,560,51,0.0368,0.4035,1.82,2023-01-19,2024-04-04,,,
+daily,albany,wind_speed_10m_max,daily value,2022-12-19,2024-06-30,560,101,0.1621,0.899,3.5,2022-12-21,2024-06-30,,,
+daily,batavia,temperature_2m_max,daily value,2022-12-19,2024-06-30,560,143,0.0679,0.2657,1.5,2022-12-22,2024-06-30,,,
+daily,batavia,temperature_2m_min,daily value,2022-12-19,2024-06-30,560,323,0.2814,0.4879,4.1,2022-12-19,2024-06-30,,,
+daily,batavia,temperature_2m_mean,daily value,2022-12-19,2024-06-30,560,412,0.1357,0.1845,0.7,2022-12-19,2024-06-30,,,
+daily,batavia,precipitation_sum,daily value,2022-12-19,2024-06-30,560,214,0.2064,0.5402,3.5,2022-12-19,2024-06-30,,,
+daily,batavia,snowfall_sum,daily value,2022-12-19,2024-06-30,560,67,0.0175,0.1463,0.77,2022-12-19,2024-04-05,,,
+daily,batavia,wind_speed_10m_max,daily value,2022-12-19,2024-06-30,560,139,0.2221,0.895,3.5,2022-12-24,2024-06-28,,,
+daily,binghamton,temperature_2m_max,daily value,2022-12-19,2024-06-30,560,274,0.098,0.2004,3.0,2022-12-19,2024-06-29,,,
+daily,binghamton,temperature_2m_min,daily value,2022-12-19,2024-06-30,560,234,0.3036,0.7265,3.3,2022-12-20,2024-06-30,,,
+daily,binghamton,temperature_2m_mean,daily value,2022-12-19,2024-06-30,560,412,0.1304,0.1772,0.9,2022-12-21,2024-06-30,,,
+daily,binghamton,precipitation_sum,daily value,2022-12-19,2024-06-30,560,178,0.2404,0.7562,6.4,2022-12-22,2024-06-27,,,
+daily,binghamton,snowfall_sum,daily value,2022-12-19,2024-06-30,560,82,0.1784,1.2182,10.57,2022-12-22,2024-04-06,,,
+daily,binghamton,wind_speed_10m_max,daily value,2022-12-19,2024-06-30,560,97,0.1527,0.8814,4.1,2022-12-20,2024-06-28,,,
+daily,buffalo,temperature_2m_max,daily value,2022-12-19,2024-06-30,560,180,0.0777,0.2417,1.4,2022-12-23,2024-06-30,,,
+daily,buffalo,temperature_2m_min,daily value,2022-12-19,2024-06-30,560,227,0.1912,0.4718,2.4,2022-12-20,2024-06-30,,,
+daily,buffalo,temperature_2m_mean,daily value,2022-12-19,2024-06-30,560,384,0.1038,0.1513,0.6,2022-12-22,2024-06-30,,,
+daily,buffalo,precipitation_sum,daily value,2022-12-19,2024-06-30,560,210,0.2357,0.6286,4.8,2022-12-22,2024-06-30,,,
+daily,buffalo,snowfall_sum,daily value,2022-12-19,2024-06-30,560,41,0.013,0.1776,0.91,2022-12-23,2024-04-05,,,
+daily,buffalo,wind_speed_10m_max,daily value,2022-12-19,2024-06-30,560,137,0.2811,1.1489,5.8,2022-12-19,2024-06-28,,,
+daily,dutchess,temperature_2m_max,daily value,2022-12-19,2024-06-30,560,242,0.0804,0.186,2.2,2022-12-20,2024-06-29,,,
+daily,dutchess,temperature_2m_min,daily value,2022-12-19,2024-06-30,560,247,0.2625,0.5951,3.0,2022-12-23,2024-06-30,,,
+daily,dutchess,temperature_2m_mean,daily value,2022-12-19,2024-06-30,560,381,0.1091,0.1604,0.7,2022-12-19,2024-06-30,,,
+daily,dutchess,precipitation_sum,daily value,2022-12-19,2024-06-30,560,157,0.3043,1.0854,6.6,2022-12-22,2024-06-30,,,
+daily,dutchess,snowfall_sum,daily value,2022-12-19,2024-06-30,560,31,0.0282,0.5103,1.96,2023-01-22,2024-03-23,,,
+daily,dutchess,wind_speed_10m_max,daily value,2022-12-19,2024-06-30,560,73,0.1043,0.8,3.7,2022-12-22,2024-06-25,,,
+daily,elmira,temperature_2m_max,daily value,2022-12-19,2024-06-30,560,239,0.0796,0.1866,1.9,2022-12-23,2024-06-29,,,
+daily,elmira,temperature_2m_min,daily value,2022-12-19,2024-06-30,560,257,0.2968,0.6467,3.9,2022-12-20,2024-06-30,,,
+daily,elmira,temperature_2m_mean,daily value,2022-12-19,2024-06-30,560,410,0.1293,0.1766,0.9,2022-12-20,2024-06-30,,,
+daily,elmira,precipitation_sum,daily value,2022-12-19,2024-06-30,560,162,0.1725,0.5963,4.4,2022-12-22,2024-06-27,,,
+daily,elmira,snowfall_sum,daily value,2022-12-19,2024-06-30,560,77,0.18,1.3091,11.2,2022-12-22,2024-04-06,,,
+daily,elmira,wind_speed_10m_max,daily value,2022-12-19,2024-06-30,560,95,0.1466,0.8642,3.8,2022-12-20,2024-06-28,,,
+daily,glens_falls,temperature_2m_max,daily value,2022-12-19,2024-06-30,560,161,0.0734,0.2553,2.2,2022-12-22,2024-06-29,,,
+daily,glens_falls,temperature_2m_min,daily value,2022-12-19,2024-06-30,560,295,0.3425,0.6502,4.0,2022-12-19,2024-06-30,,,
+daily,glens_falls,temperature_2m_mean,daily value,2022-12-19,2024-06-30,560,423,0.1238,0.1638,0.9,2022-12-20,2024-06-30,,,
+daily,glens_falls,precipitation_sum,daily value,2022-12-19,2024-06-30,560,188,0.2786,0.8298,3.9,2022-12-22,2024-06-30,,,
+daily,glens_falls,snowfall_sum,daily value,2022-12-19,2024-06-30,560,88,0.303,1.9282,27.93,2022-12-19,2024-04-05,,,
+daily,glens_falls,wind_speed_10m_max,daily value,2022-12-19,2024-06-30,560,84,0.1266,0.844,3.9,2022-12-22,2024-06-28,,,
+daily,ithaca,temperature_2m_max,daily value,2022-12-19,2024-06-30,560,205,0.0795,0.2171,2.4,2022-12-22,2024-06-30,,,
+daily,ithaca,temperature_2m_min,daily value,2022-12-19,2024-06-30,560,260,0.2761,0.5946,3.2,2022-12-20,2024-06-30,,,
+daily,ithaca,temperature_2m_mean,daily value,2022-12-19,2024-06-30,560,401,0.1314,0.1835,0.9,2022-12-20,2024-06-30,,,
+daily,ithaca,precipitation_sum,daily value,2022-12-19,2024-06-30,560,222,0.2061,0.5198,2.9,2022-12-19,2024-06-30,,,
+daily,ithaca,snowfall_sum,daily value,2022-12-19,2024-06-30,560,113,0.228,1.1299,9.17,2022-12-19,2024-04-13,,,
+daily,ithaca,wind_speed_10m_max,daily value,2022-12-19,2024-06-30,560,131,0.2295,0.9809,6.2,2022-12-20,2024-06-26,,,
+daily,kingston,temperature_2m_max,daily value,2022-12-19,2024-06-30,560,290,0.0929,0.1793,2.2,2022-12-20,2024-06-26,,,
+daily,kingston,temperature_2m_min,daily value,2022-12-19,2024-06-30,560,229,0.2443,0.5974,3.0,2022-12-20,2024-06-30,,,
+daily,kingston,temperature_2m_mean,daily value,2022-12-19,2024-06-30,560,393,0.1086,0.1547,0.7,2022-12-19,2024-06-30,,,
+daily,kingston,precipitation_sum,daily value,2022-12-19,2024-06-30,560,160,0.3179,1.1125,8.0,2022-12-22,2024-06-30,,,
+daily,kingston,snowfall_sum,daily value,2022-12-19,2024-06-30,560,60,0.2736,2.5538,24.71,2022-12-22,2024-04-04,,,
+daily,kingston,wind_speed_10m_max,daily value,2022-12-19,2024-06-30,560,88,0.1357,0.8636,6.9,2022-12-21,2024-06-25,,,
+daily,nassau,temperature_2m_max,daily value,2022-12-19,2024-06-30,560,144,0.0855,0.3326,4.8,2022-12-22,2024-06-27,,,
+daily,nassau,temperature_2m_min,daily value,2022-12-19,2024-06-30,560,323,0.1961,0.3399,3.5,2022-12-20,2024-06-30,,,
+daily,nassau,temperature_2m_mean,daily value,2022-12-19,2024-06-30,560,361,0.0941,0.146,0.9,2022-12-20,2024-06-30,,,
+daily,nassau,precipitation_sum,daily value,2022-12-19,2024-06-30,560,155,0.27,0.9755,5.3,2022-12-22,2024-06-30,,,
+daily,nassau,snowfall_sum,daily value,2022-12-19,2024-06-30,560,6,0.006,0.56,1.05,2023-02-27,2024-01-16,,,
+daily,nassau,wind_speed_10m_max,daily value,2022-12-19,2024-06-30,560,122,0.2762,1.268,10.9,2022-12-20,2024-06-28,,,
+daily,new_york_city,temperature_2m_max,daily value,2022-12-19,2024-06-30,560,221,0.1004,0.2543,5.3,2022-12-21,2024-06-28,,,
+daily,new_york_city,temperature_2m_min,daily value,2022-12-19,2024-06-30,560,222,0.1734,0.4374,3.1,2022-12-20,2024-06-30,,,
+daily,new_york_city,temperature_2m_mean,daily value,2022-12-19,2024-06-30,560,346,0.0932,0.1509,0.9,2022-12-20,2024-06-29,,,
+daily,new_york_city,precipitation_sum,daily value,2022-12-19,2024-06-30,560,153,0.2779,1.017,6.1,2022-12-22,2024-06-30,,,
+daily,new_york_city,snowfall_sum,daily value,2022-12-19,2024-06-30,560,6,0.0062,0.5833,1.05,2023-02-27,2024-01-16,,,
+daily,new_york_city,wind_speed_10m_max,daily value,2022-12-19,2024-06-30,560,94,0.182,1.084,6.7,2022-12-20,2024-06-28,,,
+daily,rochester,temperature_2m_max,daily value,2022-12-19,2024-06-30,560,301,0.1132,0.2106,4.1,2022-12-19,2024-06-30,,,
+daily,rochester,temperature_2m_min,daily value,2022-12-19,2024-06-30,560,209,0.1791,0.4799,2.8,2022-12-19,2024-06-30,,,
+daily,rochester,temperature_2m_mean,daily value,2022-12-19,2024-06-30,560,380,0.1077,0.1587,0.7,2022-12-20,2024-06-30,,,
+daily,rochester,precipitation_sum,daily value,2022-12-19,2024-06-30,560,226,0.1938,0.4801,4.1,2022-12-19,2024-06-30,,,
+daily,rochester,snowfall_sum,daily value,2022-12-19,2024-06-30,560,69,0.022,0.1786,1.61,2022-12-23,2024-04-05,,,
+daily,rochester,wind_speed_10m_max,daily value,2022-12-19,2024-06-30,560,159,0.3516,1.2384,7.1,2022-12-20,2024-06-28,,,
+daily,syracuse,temperature_2m_max,daily value,2022-12-19,2024-06-30,560,232,0.0968,0.2336,1.7,2022-12-20,2024-06-28,,,
+daily,syracuse,temperature_2m_min,daily value,2022-12-19,2024-06-30,560,235,0.2852,0.6796,3.0,2022-12-20,2024-06-30,,,
+daily,syracuse,temperature_2m_mean,daily value,2022-12-19,2024-06-30,560,410,0.1364,0.1863,0.8,2022-12-20,2024-06-30,,,
+daily,syracuse,precipitation_sum,daily value,2022-12-19,2024-06-30,560,241,0.2368,0.5502,3.8,2022-12-19,2024-06-30,,,
+daily,syracuse,snowfall_sum,daily value,2022-12-19,2024-06-30,560,75,0.0284,0.2119,1.26,2022-12-19,2024-04-06,,,
+daily,syracuse,wind_speed_10m_max,daily value,2022-12-19,2024-06-30,560,126,0.215,0.9556,6.1,2022-12-20,2024-06-28,,,
+daily,utica,temperature_2m_max,daily value,2022-12-19,2024-06-30,560,239,0.1018,0.2385,2.1,2022-12-25,2024-06-28,,,
+daily,utica,temperature_2m_min,daily value,2022-12-19,2024-06-30,560,254,0.312,0.6878,3.9,2022-12-19,2024-06-30,,,
+daily,utica,temperature_2m_mean,daily value,2022-12-19,2024-06-30,560,407,0.1359,0.187,1.0,2022-12-20,2024-06-30,,,
+daily,utica,precipitation_sum,daily value,2022-12-19,2024-06-30,560,243,0.32,0.7374,6.1,2022-12-20,2024-06-30,,,
+daily,utica,snowfall_sum,daily value,2022-12-19,2024-06-30,560,123,0.2469,1.124,14.56,2022-12-19,2024-04-13,,,
+daily,utica,wind_speed_10m_max,daily value,2022-12-19,2024-06-30,560,130,0.1998,0.8608,3.1,2022-12-21,2024-06-28,,,
+daily,watertown,temperature_2m_max,daily value,2022-12-19,2024-06-30,560,197,0.1088,0.3091,2.7,2022-12-20,2024-06-29,,,
+daily,watertown,temperature_2m_min,daily value,2022-12-19,2024-06-30,560,248,0.2761,0.6234,4.5,2022-12-19,2024-06-30,,,
+daily,watertown,temperature_2m_mean,daily value,2022-12-19,2024-06-30,560,409,0.133,0.1822,0.8,2022-12-22,2024-06-30,,,
+daily,watertown,precipitation_sum,daily value,2022-12-19,2024-06-30,560,224,0.2539,0.6348,3.9,2022-12-22,2024-06-30,,,
+daily,watertown,snowfall_sum,daily value,2022-12-19,2024-06-30,560,67,0.0353,0.2946,2.1,2022-12-23,2024-04-05,,,
+daily,watertown,wind_speed_10m_max,daily value,2022-12-19,2024-06-30,560,125,0.252,1.1288,4.8,2022-12-20,2024-06-28,,,
+daily,white_plains,temperature_2m_max,daily value,2022-12-19,2024-06-30,560,305,0.1114,0.2046,5.7,2022-12-21,2024-06-30,,,
+daily,white_plains,temperature_2m_min,daily value,2022-12-19,2024-06-30,560,204,0.1818,0.499,3.2,2022-12-20,2024-06-30,,,
+daily,white_plains,temperature_2m_mean,daily value,2022-12-19,2024-06-30,560,364,0.0954,0.1467,0.9,2022-12-20,2024-06-30,,,
+daily,white_plains,precipitation_sum,daily value,2022-12-19,2024-06-30,560,151,0.2932,1.0874,7.0,2022-12-22,2024-06-30,,,
+daily,white_plains,snowfall_sum,daily value,2022-12-19,2024-06-30,560,6,0.009,0.84,1.19,2023-02-27,2024-01-16,,,
+daily,white_plains,wind_speed_10m_max,daily value,2022-12-19,2024-06-30,560,102,0.1868,1.0255,6.9,2022-12-20,2024-06-28,,,
+period_summary,albany,temperature_2m_mean,mean,2016-12-19,2025-12-31,,,,,,,,10.96,10.96,0.0
+period_summary,albany,temperature_2m_min,minimum,2016-12-19,2025-12-31,,,,,,,,-25.3,-25.4,-0.1
+period_summary,albany,temperature_2m_max,maximum,2016-12-19,2025-12-31,,,,,,,,36.3,36.3,0.0
+period_summary,albany,precipitation_sum,maximum,2016-12-19,2025-12-31,,,,,,,,76.4,76.4,0.0
+period_summary,albany,snowfall_sum,maximum,2016-12-19,2025-12-31,,,,,,,,34.58,34.86,0.28
+period_summary,batavia,temperature_2m_mean,mean,2016-12-19,2025-12-31,,,,,,,,9.56,9.56,0.0
+period_summary,batavia,temperature_2m_min,minimum,2016-12-19,2025-12-31,,,,,,,,-21.9,-22.1,-0.2
+period_summary,batavia,temperature_2m_max,maximum,2016-12-19,2025-12-31,,,,,,,,33.9,34.0,0.1
+period_summary,batavia,precipitation_sum,maximum,2016-12-19,2025-12-31,,,,,,,,75.1,74.4,-0.7
+period_summary,batavia,snowfall_sum,maximum,2016-12-19,2025-12-31,,,,,,,,22.68,21.42,-1.26
+period_summary,binghamton,temperature_2m_mean,mean,2016-12-19,2025-12-31,,,,,,,,10.6,10.6,0.0
+period_summary,binghamton,temperature_2m_min,minimum,2016-12-19,2025-12-31,,,,,,,,-27.7,-27.7,0.0
+period_summary,binghamton,temperature_2m_max,maximum,2016-12-19,2025-12-31,,,,,,,,35.5,35.7,0.2
+period_summary,binghamton,precipitation_sum,maximum,2016-12-19,2025-12-31,,,,,,,,60.2,60.4,0.2
+period_summary,binghamton,snowfall_sum,maximum,2016-12-19,2025-12-31,,,,,,,,32.62,32.83,0.21
+period_summary,buffalo,temperature_2m_mean,mean,2016-12-19,2025-12-31,,,,,,,,10.05,10.05,0.0
+period_summary,buffalo,temperature_2m_min,minimum,2016-12-19,2025-12-31,,,,,,,,-19.9,-19.9,0.0
+period_summary,buffalo,temperature_2m_max,maximum,2016-12-19,2025-12-31,,,,,,,,32.1,32.2,0.1
+period_summary,buffalo,precipitation_sum,maximum,2016-12-19,2025-12-31,,,,,,,,72.1,70.0,-2.1
+period_summary,buffalo,snowfall_sum,maximum,2016-12-19,2025-12-31,,,,,,,,23.8,22.96,-0.84
+period_summary,dutchess,temperature_2m_mean,mean,2016-12-19,2025-12-31,,,,,,,,11.86,11.86,0.0
+period_summary,dutchess,temperature_2m_min,minimum,2016-12-19,2025-12-31,,,,,,,,-23.6,-23.7,-0.1
+period_summary,dutchess,temperature_2m_max,maximum,2016-12-19,2025-12-31,,,,,,,,37.2,37.4,0.2
+period_summary,dutchess,precipitation_sum,maximum,2016-12-19,2025-12-31,,,,,,,,91.7,98.8,7.1
+period_summary,dutchess,snowfall_sum,maximum,2016-12-19,2025-12-31,,,,,,,,35.28,35.28,0.0
+period_summary,elmira,temperature_2m_mean,mean,2016-12-19,2025-12-31,,,,,,,,10.71,10.71,0.0
+period_summary,elmira,temperature_2m_min,minimum,2016-12-19,2025-12-31,,,,,,,,-27.9,-28.1,-0.2
+period_summary,elmira,temperature_2m_max,maximum,2016-12-19,2025-12-31,,,,,,,,35.9,36.0,0.1
+period_summary,elmira,precipitation_sum,maximum,2016-12-19,2025-12-31,,,,,,,,57.4,59.0,1.6
+period_summary,elmira,snowfall_sum,maximum,2016-12-19,2025-12-31,,,,,,,,22.12,22.26,0.14
+period_summary,glens_falls,temperature_2m_mean,mean,2016-12-19,2025-12-31,,,,,,,,9.98,9.98,0.0
+period_summary,glens_falls,temperature_2m_min,minimum,2016-12-19,2025-12-31,,,,,,,,-29.3,-29.3,0.0
+period_summary,glens_falls,temperature_2m_max,maximum,2016-12-19,2025-12-31,,,,,,,,36.3,36.4,0.1
+period_summary,glens_falls,precipitation_sum,maximum,2016-12-19,2025-12-31,,,,,,,,90.5,90.5,0.0
+period_summary,glens_falls,snowfall_sum,maximum,2016-12-19,2025-12-31,,,,,,,,32.2,32.55,0.35
+period_summary,ithaca,temperature_2m_mean,mean,2016-12-19,2025-12-31,,,,,,,,10.93,10.93,0.0
+period_summary,ithaca,temperature_2m_min,minimum,2016-12-19,2025-12-31,,,,,,,,-24.0,-24.0,0.0
+period_summary,ithaca,temperature_2m_max,maximum,2016-12-19,2025-12-31,,,,,,,,35.6,35.9,0.3
+period_summary,ithaca,precipitation_sum,maximum,2016-12-19,2025-12-31,,,,,,,,69.1,67.5,-1.6
+period_summary,ithaca,snowfall_sum,maximum,2016-12-19,2025-12-31,,,,,,,,22.75,23.1,0.35
+period_summary,kingston,temperature_2m_mean,mean,2016-12-19,2025-12-31,,,,,,,,11.72,11.72,0.0
+period_summary,kingston,temperature_2m_min,minimum,2016-12-19,2025-12-31,,,,,,,,-21.8,-21.8,0.0
+period_summary,kingston,temperature_2m_max,maximum,2016-12-19,2025-12-31,,,,,,,,37.1,37.2,0.1
+period_summary,kingston,precipitation_sum,maximum,2016-12-19,2025-12-31,,,,,,,,78.0,86.1,8.1
+period_summary,kingston,snowfall_sum,maximum,2016-12-19,2025-12-31,,,,,,,,36.68,36.75,0.07
+period_summary,nassau,temperature_2m_mean,mean,2016-12-19,2025-12-31,,,,,,,,12.94,12.95,0.01
+period_summary,nassau,temperature_2m_min,minimum,2016-12-19,2025-12-31,,,,,,,,-16.8,-16.9,-0.1
+period_summary,nassau,temperature_2m_max,maximum,2016-12-19,2025-12-31,,,,,,,,35.5,35.5,0.0
+period_summary,nassau,precipitation_sum,maximum,2016-12-19,2025-12-31,,,,,,,,85.2,85.2,0.0
+period_summary,nassau,snowfall_sum,maximum,2016-12-19,2025-12-31,,,,,,,,25.34,25.06,-0.28
+period_summary,new_york_city,temperature_2m_mean,mean,2016-12-19,2025-12-31,,,,,,,,12.94,12.94,0.0
+period_summary,new_york_city,temperature_2m_min,minimum,2016-12-19,2025-12-31,,,,,,,,-18.5,-18.6,-0.1
+period_summary,new_york_city,temperature_2m_max,maximum,2016-12-19,2025-12-31,,,,,,,,36.5,36.5,0.0
+period_summary,new_york_city,precipitation_sum,maximum,2016-12-19,2025-12-31,,,,,,,,102.0,102.5,0.5
+period_summary,new_york_city,snowfall_sum,maximum,2016-12-19,2025-12-31,,,,,,,,29.68,29.47,-0.21
+period_summary,rochester,temperature_2m_mean,mean,2016-12-19,2025-12-31,,,,,,,,9.74,9.74,0.0
+period_summary,rochester,temperature_2m_min,minimum,2016-12-19,2025-12-31,,,,,,,,-19.1,-19.2,-0.1
+period_summary,rochester,temperature_2m_max,maximum,2016-12-19,2025-12-31,,,,,,,,31.0,31.0,0.0
+period_summary,rochester,precipitation_sum,maximum,2016-12-19,2025-12-31,,,,,,,,70.4,70.4,0.0
+period_summary,rochester,snowfall_sum,maximum,2016-12-19,2025-12-31,,,,,,,,23.24,22.05,-1.19
+period_summary,syracuse,temperature_2m_mean,mean,2016-12-19,2025-12-31,,,,,,,,10.39,10.39,0.0
+period_summary,syracuse,temperature_2m_min,minimum,2016-12-19,2025-12-31,,,,,,,,-23.0,-23.0,0.0
+period_summary,syracuse,temperature_2m_max,maximum,2016-12-19,2025-12-31,,,,,,,,35.5,35.5,0.0
+period_summary,syracuse,precipitation_sum,maximum,2016-12-19,2025-12-31,,,,,,,,74.6,74.6,0.0
+period_summary,syracuse,snowfall_sum,maximum,2016-12-19,2025-12-31,,,,,,,,23.17,23.87,0.7
+period_summary,utica,temperature_2m_mean,mean,2016-12-19,2025-12-31,,,,,,,,10.06,10.06,0.0
+period_summary,utica,temperature_2m_min,minimum,2016-12-19,2025-12-31,,,,,,,,-28.6,-28.7,-0.1
+period_summary,utica,temperature_2m_max,maximum,2016-12-19,2025-12-31,,,,,,,,34.9,35.0,0.1
+period_summary,utica,precipitation_sum,maximum,2016-12-19,2025-12-31,,,,,,,,71.5,71.1,-0.4
+period_summary,utica,snowfall_sum,maximum,2016-12-19,2025-12-31,,,,,,,,30.87,31.29,0.42
+period_summary,watertown,temperature_2m_mean,mean,2016-12-19,2025-12-31,,,,,,,,8.85,8.85,0.0
+period_summary,watertown,temperature_2m_min,minimum,2016-12-19,2025-12-31,,,,,,,,-27.3,-27.3,0.0
+period_summary,watertown,temperature_2m_max,maximum,2016-12-19,2025-12-31,,,,,,,,32.2,32.2,0.0
+period_summary,watertown,precipitation_sum,maximum,2016-12-19,2025-12-31,,,,,,,,81.6,79.5,-2.1
+period_summary,watertown,snowfall_sum,maximum,2016-12-19,2025-12-31,,,,,,,,17.85,17.78,-0.07
+period_summary,white_plains,temperature_2m_mean,mean,2016-12-19,2025-12-31,,,,,,,,12.49,12.49,0.0
+period_summary,white_plains,temperature_2m_min,minimum,2016-12-19,2025-12-31,,,,,,,,-18.2,-18.2,0.0
+period_summary,white_plains,temperature_2m_max,maximum,2016-12-19,2025-12-31,,,,,,,,35.7,35.8,0.1
+period_summary,white_plains,precipitation_sum,maximum,2016-12-19,2025-12-31,,,,,,,,78.5,78.7,0.2
+period_summary,white_plains,snowfall_sum,maximum,2016-12-19,2025-12-31,,,,,,,,31.64,31.57,-0.07
