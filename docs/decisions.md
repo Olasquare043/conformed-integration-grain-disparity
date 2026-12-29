@@ -258,3 +258,17 @@ outputs stay as they are.
   frozen weather files need to be archived with the paper if a copy can be found.
 - **The ablation refits the measured-lag rule as a control**, so its m + 2 result is
   compared on the same weather. Nothing else in the ablation reads weather values.
+
+## 2026-12-29: design ablation results and the rebuilt warehouse
+
+- **The rebuild matches the paper apart from weather.** All 108 trip files, the EIA file
+  and the NYSERDA snapshot match the manifest, and every warehouse table has its committed
+  row count. The stages rewrote `profile_weather.csv`, `docs/data_profile.md` (weather
+  rows) and `warehouse_build_steps.csv` (timings); all three were restored from git.
+- **The ablation supports correctness, not accuracy.** The naive week label mispairs every
+  region-week, the naive geography drops 261,238 published trips, and earlier availability
+  rules admit unreleased trip months. Using those months did not lower the C3 ridge error
+  on New York City, so no accuracy benefit or cost of leakage should be claimed from it.
+- **Weather drift is recorded, not corrected.** The revised files are kept in
+  `data/full/raw_snapshots/open_meteo_2026-12/`. Whether to rerun any weather-based
+  experiment is an open decision for the author.

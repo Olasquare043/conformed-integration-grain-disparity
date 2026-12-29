@@ -1,0 +1,9 @@
+source,rule,evidence_basis,origins,verifiable_origins,feature_values,unreleased_values,unverified_values,undetermined_values,released_values,origins_with_unreleased,share_of_origins,share_of_verifiable_origins
+trip_records,reference_date,archived release dates per month,154,115,462,345,117,0,0,115,0.7467532467532467,1.0
+trip_records,stated_lag_m_plus_2,archived release dates per month,154,106,462,96,144,75,147,32,0.2077922077922078,0.3018867924528302
+trip_records,stated_lag_m_plus_3,archived release dates per month,154,102,462,0,156,0,306,0,0.0,0.0
+trip_records,measured_lag,archived release dates per month,154,97,462,0,171,0,291,0,0.0,0.0
+weather,reference_date,one observed delay (7 days); no zero claimed,154,154,7392,7392,0,0,0,154,1.0,1.0
+weather,stated_lag_m_plus_2,one observed delay (7 days); no zero claimed,154,154,7392,0,0,0,7392,0,0.0,0.0
+weather,stated_lag_m_plus_3,one observed delay (7 days); no zero claimed,154,154,7392,0,0,0,7392,0,0.0,0.0
+weather,measured_lag,one observed delay (7 days); no zero claimed,154,154,7392,0,0,0,7392,0,0.0,0.0

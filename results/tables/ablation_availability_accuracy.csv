@@ -1,0 +1,5 @@
+result_source,rule,rung,learner,scope,ridge_alpha,target_weeks,skipped_missing_price_week,forecasts,apparent_mae_usd,change_against_measured_usd,change_against_measured_percent
+published,measured_lag,C3,ridge,new_york_city,10.0,156,2,154,0.0223494825011942,0.0,0.0
+published,reference_date,C3,ridge,new_york_city,100.0,156,2,154,0.0227012960990818,0.00035181359788759997,1.574146505937235
+refitted_on_this_warehouse,measured_lag,C3,ridge,new_york_city,10.0,156,2,154,0.02237147582778245,0.0,0.0
+refitted_on_this_warehouse,stated_lag_m_plus_2,C3,ridge,new_york_city,10.0,156,2,154,0.022528720133909403,0.00015724430612695448,0.7028785554311856
