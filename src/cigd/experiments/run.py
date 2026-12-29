@@ -10,11 +10,13 @@ from cigd.experiments.coarse_task import coarse_summary, run_coarse_task
 from cigd.experiments.design_ablation import ablation_summary, run_design_ablation
 from cigd.experiments.fine_task import fine_summary, run_fine_task
 from cigd.experiments.integration_cost import integration_summary, run_integration_cost
+from cigd.experiments.weather_drift import drift_summary, run_weather_drift
 from cigd.logging import get_logger
 
 logger = get_logger(__name__)
 
-# The order a full run uses. design_ablation is exploratory and runs only when named.
+# The order a full run uses. design_ablation and weather_drift are exploratory and run only
+# when named.
 EXPERIMENT_NAMES = ("integration_cost", "coarse", "fine")
 
 
@@ -61,11 +63,19 @@ def run_ablation(config: StudyConfig) -> dict[str, Any]:
     return ablation_summary(tables)
 
 
+def run_drift(config: StudyConfig) -> dict[str, Any]:
+    """Compare the revised weather download with the frozen series and write the table."""
+    tables = run_weather_drift(config)
+    write_tables(tables, config)
+    return drift_summary(tables)
+
+
 EXPERIMENTS: dict[str, Callable[[StudyConfig], dict[str, Any]]] = {
     "integration_cost": run_integration,
     "coarse": run_coarse,
     "fine": run_fine,
     "design_ablation": run_ablation,
+    "weather_drift": run_drift,
 }
 
 

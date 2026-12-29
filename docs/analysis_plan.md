@@ -532,3 +532,14 @@ rebuilt warehouse is therefore not comparable with the published MAE. The measur
 rule is refitted once on the same warehouse as a control, and the m + 2 rule is compared
 with that control. The reference-date comparison keeps to the two published values, which
 share the frozen weather. The counts in parts 1 to 3 do not use weather values.
+
+*Addition, 2026-12-29: weather drift.* Requested after the revision was found, so it is
+descriptive and not blind (changed-day counts and largest changes for the smoke window had
+already been seen). It writes `results/tables/ablation_weather_drift.csv`, comparing the new
+download (kept in `data/full/raw_snapshots/open_meteo_2026-12/`) with every record of the old
+series that is left. Two kinds of row, never mixed: `daily` compares each day with the
+frozen files of the smoke window, 2022-12-19 to 2024-06-30, after checking their checksums
+against the manifest; `period_summary` compares the full-period statistics in
+`profile_weather.csv`, which hold no dates. A day counts as changed when the published values
+differ at all. The mean absolute change is given over all days compared and over changed
+days. No daily record of the old series exists outside the smoke window.

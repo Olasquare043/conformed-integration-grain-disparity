@@ -26,8 +26,10 @@ from cigd.experiments.design_ablation import (
     trip_week_status,
 )
 from cigd.experiments.run import EXPERIMENT_NAMES, EXPERIMENTS
+from cigd.experiments.weather_drift import daily_drift_rows
 from cigd.features.coarse import build_coarse_panel, read_coarse_extracts
 from cigd.features.information_sets import PRIMARY
+from cigd.profiling.weather import WEATHER_VARIABLES
 
 
 @pytest.fixture(scope="module")
@@ -169,3 +171,21 @@ def test_evaluation_origins_match_the_published_forecast_count(
 def test_the_ablation_runs_only_when_named() -> None:
     assert "design_ablation" in EXPERIMENTS
     assert "design_ablation" not in EXPERIMENT_NAMES
+
+
+def test_weather_drift_counts_changed_days_only() -> None:
+    days = pd.date_range("2023-01-01", periods=4)
+    differences = pd.DataFrame(
+        {
+            "region_code": "albany",
+            "weather_date": list(days) * len(WEATHER_VARIABLES),
+            "variable": [name for name in WEATHER_VARIABLES for _ in days],
+            "change": [0.0, 0.2, 0.4, 0.0] * len(WEATHER_VARIABLES),
+        }
+    )
+    row = daily_drift_rows(differences)[0]
+    assert (row["days_compared"], row["days_changed"]) == (4, 2)
+    assert row["mean_absolute_change"] == pytest.approx(0.15)
+    assert row["mean_absolute_change_on_changed_days"] == pytest.approx(0.3)
+    assert row["first_changed_date"] == days[1].date()
+    assert row["last_changed_date"] == days[2].date()
