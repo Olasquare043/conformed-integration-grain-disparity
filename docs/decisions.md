@@ -286,3 +286,13 @@ change log of `docs/analysis_plan.md`, written before the run.
   changed where old values survive.
 - **It is not in the default experiment order.** It means something only when the warehouse
   holds other weather than the published run did.
+
+**Result (2026-12-29).** No conclusion changed under the rule: no win flag or sign flipped in
+any of the 36 comparisons, and no region count or ridge penalty changed. B1, B2 and C1 matched
+the published results to 6.4e-15 relative.
+
+- **The rule does not catch one shift.** In the COVID-excluded run with the secondary set, C3
+  LightGBM against C2 went from not significant (+0.35 percent, Holm p 0.76) to significantly
+  worse (+2.75 percent, Holm p 0.025). It was not a win before or after.
+- **LightGBM moves more than ridge.** The largest change in a main-run percent change is 2.5
+  points for LightGBM and 0.08 points for ridge.
