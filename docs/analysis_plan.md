@@ -543,3 +543,26 @@ against the manifest; `period_summary` compares the full-period statistics in
 `profile_weather.csv`, which hold no dates. A day counts as changed when the published values
 differ at all. The mean absolute change is given over all days compared and over changed
 days. No daily record of the old series exists outside the smoke window.
+
+### Exploratory sensitivity analysis: coarse task on the revised weather (2026-12-29)
+
+**Status: exploratory sensitivity analysis.** Written before it was run. The size of the
+weather drift and one refit on the revised weather (C3 ridge, New York City, primary set:
+MAE 0.02237 against the published 0.02235) were already known. It replaces no published result.
+
+- **Rerun.** `run_coarse_task`, unchanged: B1, B2, C1, C2 and C3, both learners, both
+  information sets, the main and COVID-excluded runs, and the same seeds, splits, penalty
+  selection and tests. Only the weather values in the warehouse differ.
+- **Control, checked first.** B1, B2 and C1 use no weather, so they must match the published
+  results. The published forecasts were not committed, so the check compares MAE, RMSE and
+  MAPE, pooled and for each region, plus the forecast counts, the origins and the C1
+  penalty. A relative difference above 1e-9 fails (the clean-room run differed from the
+  committed tables by up to 2.5e-12 across platforms). If it fails, the run stops before any
+  comparison is written.
+- **Compared.** Every planned comparison (nine per information set and run), the chosen
+  penalties, and the regions beating the random walk.
+- **A conclusion counts as changed** if a win flag flips, if the sign of a percent change
+  flips, or if the number of regions beating the random walk changes for any rung. The rule
+  covers both runs, and the main run is also reported alone.
+- **Outside the rule.** The exploratory C2 against C1 comparison is where weather matters most
+  directly, so its change is reported too, without counting towards the rule.

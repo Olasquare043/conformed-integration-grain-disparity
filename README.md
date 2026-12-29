@@ -74,6 +74,10 @@ uv run python -m cigd experiments --experiment design_ablation
 It writes `results/tables/ablation_*.csv`. `make figures` and `make paper-numbers`
 include it once those tables exist.
 
+Two more exploratory runs deal with Open-Meteo revising its weather after the snapshot was
+frozen: `weather_drift` measures the revision, and `weather_sensitivity` reruns the coarse
+task on the revised values (about 25 minutes) and compares it with the published results.
+
 ## Runtime and disk space
 
 These figures come from the clean-room reproduction (see `docs/decisions.md`): a

@@ -272,3 +272,17 @@ outputs stay as they are.
 - **Weather drift is recorded, not corrected.** The revised files are kept in
   `data/full/raw_snapshots/open_meteo_2026-12/`. Whether to rerun any weather-based
   experiment is an open decision for the author.
+
+## 2026-12-29: coarse task rerun on the revised weather as a sensitivity check
+
+The published coarse results use weather values that Open-Meteo has since revised and that
+can no longer be downloaded. `weather_sensitivity` reruns the unchanged coarse task on the
+rebuilt warehouse to see whether any conclusion depends on the revision. The rules are in the
+change log of `docs/analysis_plan.md`, written before the run.
+
+- **Published results stay as they are.** Outputs have the prefix `sensitivity_weather_`, and
+  the run fails if any `coarse_*.csv` file changes while it runs.
+- **The fine-grain task is not rerun.** It uses New York City weather only, which barely
+  changed where old values survive.
+- **It is not in the default experiment order.** It means something only when the warehouse
+  holds other weather than the published run did.
