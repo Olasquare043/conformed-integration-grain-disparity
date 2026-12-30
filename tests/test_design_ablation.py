@@ -26,10 +26,18 @@ from cigd.experiments.design_ablation import (
     trip_week_status,
 )
 from cigd.experiments.run import EXPERIMENT_NAMES, EXPERIMENTS
-from cigd.experiments.weather_drift import daily_drift_rows
+from cigd.experiments.weather_drift import (
+    FROZEN_FOLDER,
+    REVISED_FOLDER,
+    archive_dir,
+    daily_drift_rows,
+    frozen_daily_weather,
+)
 from cigd.features.coarse import build_coarse_panel, read_coarse_extracts
 from cigd.features.information_sets import PRIMARY
+from cigd.ingest.manifest import sha256_of_file
 from cigd.profiling.weather import WEATHER_VARIABLES
+from cigd.reference import read_regions
 
 
 @pytest.fixture(scope="module")
@@ -189,3 +197,18 @@ def test_weather_drift_counts_changed_days_only() -> None:
     assert row["mean_absolute_change_on_changed_days"] == pytest.approx(0.3)
     assert row["first_changed_date"] == days[1].date()
     assert row["last_changed_date"] == days[2].date()
+
+
+def test_archived_weather_matches_its_recorded_checksums(config: StudyConfig) -> None:
+    for folder in (FROZEN_FOLDER, REVISED_FOLDER):
+        archive = archive_dir(config, folder)
+        readme = (archive / "README.md").read_text(encoding="utf-8")
+        files = sorted(archive.glob("*.json"))
+        assert len(files) == len(read_regions())
+        for path in files:
+            assert f"| `{path.name}` | `{sha256_of_file(path)}` |" in readme
+
+
+def test_archived_october_weather_matches_the_manifest(config: StudyConfig) -> None:
+    for region_code in read_regions().region_code:
+        assert len(frozen_daily_weather(region_code, config)) == 560

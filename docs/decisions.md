@@ -296,3 +296,19 @@ the published results to 6.4e-15 relative.
   worse (+2.75 percent, Holm p 0.025). It was not a win before or after.
 - **LightGBM moves more than ridge.** The largest change in a main-run percent change is 2.5
   points for LightGBM and 0.08 points for ridge.
+
+## 2026-12-30: the surviving weather files are archived in provenance/
+
+For release 0.2.0, the 16 revised full-period files (December) and the 16 original
+smoke-window files (October) are committed. The October values can no longer be downloaded,
+and Open-Meteo could revise the December ones again.
+
+- **The manifest is unchanged.** It describes the original snapshot, so the revised checksums
+  were computed from the files and are listed beside the October ones in
+  `provenance/open_meteo_2026_rebuild/README.md`.
+- **The archive does not reproduce the main weather-based results.** They used the full-period
+  October files, which were not kept. The revised files are the inputs to the weather
+  sensitivity check and the rebuilt warehouse used for the ablation.
+- **`weather_drift` reads both sets from `provenance/`**, so it runs from a fresh clone.
+- **`uv.lock` was refreshed with uv 0.10.8**, the version pinned in the Docker image. A newer uv
+  also changed the lock format and two dependency markers.

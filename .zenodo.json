@@ -1,8 +1,12 @@
 {
-  "title": "Conformed Dimensional Integration at Extreme Grain Disparity: Integration Cost and Downstream Model Effect across Two Domains (code and pipeline)",
+  "title": "Release-Aware Conformed Dimensions: Integrating Event Records with Lagged Official Statistics at Extreme Grain Disparity (code and pipeline)",
   "upload_type": "software",
-  "description": "Reproducible pipeline that downloads NYC TLC trip records, NYSERDA weekly regional gasoline prices, EIA weekly prices and Open-Meteo weather, integrates them through conformed date and geography dimensions, and regenerates every table, figure and number in the accompanying manuscript.",
+  "version": "0.2.0",
+  "description": "Reproducible pipeline that downloads NYC TLC trip records, NYSERDA weekly regional gasoline prices, EIA weekly prices and Open-Meteo weather, integrates them through conformed date and geography dimensions, and regenerates every table, figure and number in the accompanying manuscript. The pipeline also includes a design ablation (week labels, geography and availability) and a sensitivity check on revised weather data.",
   "creators": [
+    {
+      "name": "Ayinla, Babatunde I."
+    },
     {
       "name": "Olayinka, Saheed Olayemi",
       "orcid": "0009-0000-4551-5479"
@@ -14,7 +18,10 @@
     "conformed dimensions",
     "data integration",
     "grain disparity",
-    "reproducibility"
+    "reproducibility",
+    "release time",
+    "publication lag",
+    "temporal data"
   ],
   "related_identifiers": [
     {

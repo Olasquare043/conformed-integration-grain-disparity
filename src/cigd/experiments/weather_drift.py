@@ -1,6 +1,7 @@
 """Compare the revised Open-Meteo download with what is left of the frozen weather series.
 
 Descriptive only; see the 2026-12-29 addition in the change log of docs/analysis_plan.md.
+Both sets of files are read from provenance/, because Open-Meteo no longer serves the old values.
 """
 
 import json
@@ -15,7 +16,8 @@ from cigd.ingest.open_meteo import SOURCE, weather_path
 from cigd.profiling.weather import WEATHER_VARIABLES, profile_weather
 from cigd.reference import read_regions
 
-SNAPSHOT_FOLDER = "open_meteo_2026-12"
+REVISED_FOLDER = "open_meteo_2026_rebuild"
+FROZEN_FOLDER = "open_meteo_2026_october_smoke"
 # Columns of profile_weather.csv that summarise values, with the variable each describes.
 SUMMARY_COLUMNS = {
     "mean_temperature_c": ("temperature_2m_mean", "mean"),
@@ -26,9 +28,9 @@ SUMMARY_COLUMNS = {
 }
 
 
-def snapshot_dir(config: StudyConfig) -> Path:
-    """Return where the revised download is kept."""
-    return config.derived_dir / "raw_snapshots" / SNAPSHOT_FOLDER
+def archive_dir(config: StudyConfig, folder: str) -> Path:
+    """Return a committed weather folder, next to the manifest."""
+    return config.manifest_path.parent / folder
 
 
 def read_daily_weather(path: Path) -> pd.DataFrame:
@@ -41,7 +43,8 @@ def read_daily_weather(path: Path) -> pd.DataFrame:
 
 def frozen_daily_weather(region_code: str, config: StudyConfig) -> pd.DataFrame:
     """Return a region's frozen smoke-window days, refusing a file that is not the frozen one."""
-    path = weather_path(load_config("smoke"), region_code)
+    file_name = weather_path(load_config("smoke"), region_code).name
+    path = archive_dir(config, FROZEN_FOLDER) / file_name
     committed = read_manifest(config.manifest_path)[(SOURCE, path.name)]
     if sha256_of_file(path) != committed.sha256:
         raise ValueError(f"{path.name} does not match the frozen manifest")
@@ -53,7 +56,7 @@ def daily_differences(config: StudyConfig) -> pd.DataFrame:
     frames = []
     for region_code in read_regions().region_code:
         old = frozen_daily_weather(region_code, config).melt("weather_date", value_name="old")
-        revised_path = snapshot_dir(config) / weather_path(config, region_code).name
+        revised_path = archive_dir(config, REVISED_FOLDER) / weather_path(config, region_code).name
         new = read_daily_weather(revised_path).melt("weather_date", value_name="new")
         paired = old.merge(new, on=["weather_date", "variable"], validate="one_to_one")
         paired.insert(0, "region_code", region_code)
@@ -95,7 +98,7 @@ def summary_drift_rows(config: StudyConfig) -> list[dict[str, Any]]:
     committed = pd.read_csv(config.tables_dir / "profile_weather.csv").set_index("region_code")
     revised_frames = []
     for region_code in committed.index:
-        path = snapshot_dir(config) / weather_path(config, region_code).name
+        path = archive_dir(config, REVISED_FOLDER) / weather_path(config, region_code).name
         revised_frames.append(read_daily_weather(path).assign(region_code=region_code))
     revised = profile_weather(pd.concat(revised_frames)).set_index("region_code")
     rows = []
