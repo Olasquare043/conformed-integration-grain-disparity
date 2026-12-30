@@ -1,0 +1,4 @@
+scope,trips_with_fuel_price,label_shown_unreleased,label_shown_released,not_covered_by_an_export,share_shown_unreleased,minimum_delay_seen_days,unreleased_if_minimum_delay_held,share_unreleased_if_minimum_delay_held
+main_test_trips,915198,43379,0,871819,0.04739848644774136,6.0,792294,0.8657077484872127
+robustness_test_trips,398897,65911,0,332986,0.16523313035695933,6.0,347070,0.8700742296883657
+all_valid_trips,85485077,5473183,0,80011894,0.06402501105543837,6.0,74250417,0.8685775296195849

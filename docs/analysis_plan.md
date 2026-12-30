@@ -450,3 +450,119 @@ at 300 dpi and PDF), and every number quoted in the paper to
 | 2026-10-10 | Limitation recorded, no change of design: F1 (calendar) features come from the pickup timestamp alone, so F0 omits them by choice. The F0 to F1 gain is not a cross-grain integration effect; only weather (F2) and fuel price (F3) cross the grain. | Needed to read the fine-grain results correctly. |
 | 2026-10-10 | Limitation recorded, no change of design: F3 uses the NYSERDA label dated on or before the pickup day. Labels were published about 11 to 19 days after their date (section 3.1), so the primary information set gives fuel price more recent information than a real forecaster would have had. | The fuel result is therefore an upper bound on what a real-time user could gain. |
 | 2026-10-10 | Limitation recorded, no change of design: wins of C3 against the random walk on New York City come mostly from the lag features shared with C1 and C2; the effect attributable to trip demand is the C3 against C2 comparison. | Prevents a misreading of the NYC wins. |
+| 2026-12-28 | Added an **exploratory** experiment, `design_ablation`, that compares the conformed design with naive alternatives. Its definitions are in the section below. No registered experiment, table or win criterion changes. | The paper shows what the conformed design costs, not what goes wrong without it. |
+
+### Exploratory design ablation (2026-12-28)
+
+**Status: exploratory, post hoc.** Written after every registered result was known
+and before any query or model below was run. Three things could already be
+foreseen from committed files, so they are not blind: every NYSERDA label moves by
+one week under the naive join, by construction; the evidence table marks every
+month before December 2025 as released in time under the m + 3 rule; and the
+reference-date rule equals the registered secondary information set, whose C3 ridge
+MAE for New York City is slightly worse than the primary one. No hypothesis is
+tested and nothing here is a win criterion.
+
+**Part 1, week labels.** Naive: label w is attached to the week starting w.
+Conformed: label w is attached to the week starting w - 7
+(`fact_fuel_price_weekly`). Unit: one metro region per Monday-start week, for New
+York City and for all 16 regions, over two windows: the price panel (first price
+week to the last week a conformed price can describe) and the trip window (the same,
+from the first `fact_trip` month). A region-week counts as mispaired when its naive
+label differs from its conformed label, among region-weeks with a naive price.
+Price differences use region-weeks where both designs give a price. Weekly change
+correlations with EIA New York State reuse `check_weekly_change_agreement` on
+the profile inputs, at EIA offset -1 (conformed) and 0 (naive).
+
+**Part 2, geography.** Every published trip in `agg_trip_zone_day` with a pickup in
+2024 or 2025, because `fact_trip` already excludes zones 264 and 265. Naive: the five
+borough names map to New York City and nothing else has a member. Mapping by name
+equality is not used: no borough name equals a region name, so it would drop every
+trip. Summarisability compares the state-level total with the sum of the regional
+totals. Under the conformed design both are rolled up through `dim_geography`. The
+naive design has no state member, so its state-level total is the total of the fact
+itself, the figure a pipeline would report without a geography join.
+
+**Part 3, availability.** Origins are the evaluation origins of the coarse task
+that have a forecast (two of the 156 target weeks are skipped because of the
+missing price week). The origin date is label t.
+
+| Rule | Trip records | Weather |
+|---|---|---|
+| reference date | days up to t - 1 | days up to t - 1 |
+| stated lag, m + 2 | month m from the first day of month m + 2 | day d from d + 5 |
+| stated lag, m + 3 | month m from the first day of month m + 3 | day d from d + 5 |
+| measured lag | month m from the first day of month m + 4 | day d from d + 7 |
+
+TLC's "two-month delay" can be read in both ways, so both are reported.
+
+- *Unit counted.* One feature value at one origin: three trip-demand values (New
+  York City), and three weather values for each of the 16 regions. A value is judged
+  on the newest week it reads, since every older week it reads was published earlier.
+- *Trip records* are judged against `docs/evidence/tlc_release_dates.csv`. A month is
+  released at t if `released_by` is on or before t, unreleased if t is on or before
+  the last day it was known to be absent, and undetermined in between. Months before
+  the evidence starts (October 2023) are **unverified**, never counted as zero.
+- *Weather* has one observation of the delay (7 days, on 2026-10-09). Counts under
+  that single observation are reported as such, with no claim of zero.
+- *NYSERDA* is not counted. The forecaster's clock at origin t is the release of label
+  t (section 3.1), so it has no violation by construction.
+
+*Fuel price label in the fine task.* F3 attaches the latest label dated on or before
+the pickup day. For the main and robustness test trips, and for all of `fact_trip`,
+the trips that get a price are classified with `nyserda_release_dates.csv`. The label
+is *shown unreleased* if an archived export captured after the end of the pickup day
+(New York time) still lacks it, *shown released* if an export captured before the
+pickup day has it, and otherwise *not covered*. Separately, the trips whose label is
+younger than the shortest delay bound seen in exports captured from 2024 on are counted as
+*unreleased if the observed minimum delay held every week*. That is an inference
+and is labelled so.
+
+*Accuracy (secondary).* The apparent MAE a pipeline would report under each rule, for
+C3 ridge on New York City (main run). Measured lag and reference date quote the published
+primary and secondary results. Only the m + 2 rule is refitted, with the same splits,
+features, seed and penalty rule (alpha chosen again on 2022, as for each information
+set). The m + 3 rule is not refitted. C1 reads no lagged external source, so it is the same
+under every rule. The result is reported whatever its direction.
+
+*Amendment, 2026-12-28, before any full-profile ablation result was seen.* The full
+warehouse had to be rebuilt, and Open-Meteo now serves revised ERA5 values: all 16
+weather files differ from the frozen manifest for the same query. A C3 refit on the
+rebuilt warehouse is therefore not comparable with the published MAE. The measured-lag
+rule is refitted once on the same warehouse as a control, and the m + 2 rule is compared
+with that control. The reference-date comparison keeps to the two published values, which
+share the frozen weather. The counts in parts 1 to 3 do not use weather values.
+
+*Addition, 2026-12-29: weather drift.* Requested after the revision was found, so it is
+descriptive and not blind (changed-day counts and largest changes for the smoke window had
+already been seen). It writes `results/tables/ablation_weather_drift.csv`, comparing the new
+download (kept in `data/full/raw_snapshots/open_meteo_2026-12/`) with every record of the old
+series that is left. Two kinds of row, never mixed: `daily` compares each day with the
+frozen files of the smoke window, 2022-12-19 to 2024-06-30, after checking their checksums
+against the manifest; `period_summary` compares the full-period statistics in
+`profile_weather.csv`, which hold no dates. A day counts as changed when the published values
+differ at all. The mean absolute change is given over all days compared and over changed
+days. No daily record of the old series exists outside the smoke window.
+
+### Exploratory sensitivity analysis: coarse task on the revised weather (2026-12-29)
+
+**Status: exploratory sensitivity analysis.** Written before it was run. The size of the
+weather drift and one refit on the revised weather (C3 ridge, New York City, primary set:
+MAE 0.02237 against the published 0.02235) were already known. It replaces no published result.
+
+- **Rerun.** `run_coarse_task`, unchanged: B1, B2, C1, C2 and C3, both learners, both
+  information sets, the main and COVID-excluded runs, and the same seeds, splits, penalty
+  selection and tests. Only the weather values in the warehouse differ.
+- **Control, checked first.** B1, B2 and C1 use no weather, so they must match the published
+  results. The published forecasts were not committed, so the check compares MAE, RMSE and
+  MAPE, pooled and for each region, plus the forecast counts, the origins and the C1
+  penalty. A relative difference above 1e-9 fails (the clean-room run differed from the
+  committed tables by up to 2.5e-12 across platforms). If it fails, the run stops before any
+  comparison is written.
+- **Compared.** Every planned comparison (nine per information set and run), the chosen
+  penalties, and the regions beating the random walk.
+- **A conclusion counts as changed** if a win flag flips, if the sign of a percent change
+  flips, or if the number of regions beating the random walk changes for any rung. The rule
+  covers both runs, and the main run is also reported alone.
+- **Outside the rule.** The exploratory C2 against C1 comparison is where weather matters most
+  directly, so its change is reported too, without counting towards the rule.

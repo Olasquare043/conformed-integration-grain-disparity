@@ -1,8 +1,8 @@
-# Conformed Dimensional Integration at Extreme Grain Disparity
+# Release-Aware Conformed Dimensions: Integrating Event Records with Lagged Official Statistics at Extreme Grain Disparity
 
-This repository holds the full pipeline behind the manuscript *"Conformed
-Dimensional Integration at Extreme Grain Disparity: Integration Cost and
-Downstream Model Effect across Two Domains"*. One command downloads every
+This repository holds the full pipeline behind the manuscript *"Release-Aware
+Conformed Dimensions: Integrating Event Records with Lagged Official Statistics
+at Extreme Grain Disparity"*. One command downloads every
 source from its official publisher, builds a dimensional warehouse, runs every
 experiment and regenerates every table, figure and number in the paper.
 
@@ -58,6 +58,51 @@ absolute path; both the local and the Docker runs use it.
 Add `QUIET=1` to any target to turn off progress bars. Run `make help` to list
 every stage. Each stage can also be run on its own with
 `uv run python -m cigd <stage>`.
+
+### Exploratory design ablation
+
+`design_ablation` compares the conformed design with what a pipeline without it would
+plausibly do: attach each price to the week printed on its label, map only the five
+boroughs to a region, and use sources before they were released. It is exploratory
+(defined in the change log of `docs/analysis_plan.md`) and is not part of `make all`. It
+reads the full warehouse, so run `make data warehouse` first, then:
+
+```bash
+uv run python -m cigd experiments --experiment design_ablation
+```
+
+It writes `results/tables/ablation_*.csv`. `make figures` and `make paper-numbers`
+include it once those tables exist.
+
+### Weather drift and sensitivity
+
+Open-Meteo revised its weather data after the original snapshot was taken; the differences
+are in `results/tables/ablation_weather_drift.csv`.
+
+`weather_drift` writes that table. It reads only files in this repository, so it runs from a
+fresh clone without downloading any data:
+
+```bash
+uv run python -m cigd experiments --experiment weather_drift
+```
+
+`weather_sensitivity` reruns the coarse task on the revised weather (about 25 minutes),
+compares it with the published results and writes `results/tables/sensitivity_weather_*.csv`.
+It needs the full warehouse built from the archived revised files. Copy them in before the
+build (this replaces any full-period weather files already there), then run it:
+
+```bash
+mkdir -p data/raw/open_meteo
+cp provenance/open_meteo_2026_rebuild/*.json data/raw/open_meteo/
+make data warehouse
+uv run python -m cigd experiments --experiment weather_sensitivity
+```
+
+If `CIGD_DATA_DIR` is set, use that folder instead of `data`.
+
+A fresh rebuild also writes a different configuration hash into `docs/data_profile.md`,
+because the NYSERDA download address changed; that change makes `make verify` flag that one
+file and nothing else, separately from the outputs that differ because of the revised weather.
 
 ## Runtime and disk space
 

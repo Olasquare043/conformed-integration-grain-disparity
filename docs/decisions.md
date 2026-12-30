@@ -221,3 +221,108 @@ a full run (`python -m cigd all`, as in `make all` and `make smoke`) writes
 which is git-ignored. A test (`tests/test_run_log.py`) checks that a stage run leaves an
 existing run log byte for byte unchanged, and the committed clean-room run log was
 confirmed unchanged by its git hash.
+
+## 2026-12-28: exploratory design ablation
+
+The `design_ablation` experiment shows what goes wrong without the conformed
+dimensions. Definitions were written in the change log of `docs/analysis_plan.md`
+before it ran. The author decided these points in review of the brief:
+
+- **Geography counts published trips, not valid trips.** `fact_trip` removes zones 264
+  and 265 by rule, so valid trips could never show an Unknown loss.
+- **The naive geography maps the five boroughs to New York City.** Joining borough names
+  to region names would match nothing and drop every trip, which no pipeline would keep.
+- **NYSERDA has no violations by construction**, because the forecaster's clock is the
+  release of label t. It is stated, not counted.
+- **Zero is claimed only where evidence exists.** TLC months before October 2023 are
+  reported as unverified, and weather rests on a single observation.
+- **Both readings of TLC's "two-month delay" are reported** (m + 2 and m + 3).
+- **Only C3 ridge under m + 2 is refitted.** The reference-date rule is the existing
+  secondary information set, and C1 reads no lagged external source.
+- **The stated lags are constants in the experiment module, not in `config/study.yaml`.** A
+  new configuration key would change the configuration hash recorded in
+  `docs/data_profile.md` and in the run log of the clean-room run.
+- **It is not in the default experiment order**, so `make all` does not run it. The
+  figure and the `design_ablation` paper numbers are produced only when its tables exist.
+
+## 2026-12-28: Open-Meteo revised the ERA5 values after the snapshot was frozen
+
+The full warehouse was rebuilt for the design ablation because no copy of it was left.
+The same Open-Meteo queries now return different values for every region (for example,
+346 of the 560 daily mean temperatures for New York City between 2022-12-19 and
+2024-06-30 changed, by at most 0.9 degrees C). The manifest keeps the checksums of the
+frozen files, which can no longer be downloaded. The registered results and committed
+outputs stay as they are.
+
+- **A fresh `make all` can no longer reproduce the weather-based tables exactly.** The
+  frozen weather files need to be archived with the paper if a copy can be found.
+- **The ablation refits the measured-lag rule as a control**, so its m + 2 result is
+  compared on the same weather. Nothing else in the ablation reads weather values.
+
+## 2026-12-29: design ablation results and the rebuilt warehouse
+
+- **The rebuild matches the paper apart from weather.** All 108 trip files, the EIA file
+  and the NYSERDA snapshot match the manifest, and every warehouse table has its committed
+  row count. The stages rewrote `profile_weather.csv`, `docs/data_profile.md` (weather
+  rows) and `warehouse_build_steps.csv` (timings); all three were restored from git.
+- **The ablation supports correctness, not accuracy.** The naive week label mispairs every
+  region-week, the naive geography drops 261,238 published trips, and earlier availability
+  rules admit unreleased trip months. Using those months did not lower the C3 ridge error
+  on New York City, so no accuracy benefit or cost of leakage should be claimed from it.
+- **Weather drift is recorded, not corrected.** The revised files are kept in
+  `data/full/raw_snapshots/open_meteo_2026-12/`. Whether to rerun any weather-based
+  experiment is an open decision for the author.
+
+## 2026-12-29: coarse task rerun on the revised weather as a sensitivity check
+
+The published coarse results use weather values that Open-Meteo has since revised and that
+can no longer be downloaded. `weather_sensitivity` reruns the unchanged coarse task on the
+rebuilt warehouse to see whether any conclusion depends on the revision. The rules are in the
+change log of `docs/analysis_plan.md`, written before the run.
+
+- **Published results stay as they are.** Outputs have the prefix `sensitivity_weather_`, and
+  the run fails if any `coarse_*.csv` file changes while it runs.
+- **The fine-grain task is not rerun.** It uses New York City weather only, which barely
+  changed where old values survive.
+- **It is not in the default experiment order.** It means something only when the warehouse
+  holds other weather than the published run did.
+
+**Result (2026-12-29).** No conclusion changed under the rule: no win flag or sign flipped in
+any of the 36 comparisons, and no region count or ridge penalty changed. B1, B2 and C1 matched
+the published results to 6.4e-15 relative.
+
+- **The rule does not catch one shift.** In the COVID-excluded run with the secondary set, C3
+  LightGBM against C2 went from not significant (+0.35 percent, Holm p 0.76) to significantly
+  worse (+2.75 percent, Holm p 0.025). It was not a win before or after.
+- **LightGBM moves more than ridge.** The largest change in a main-run percent change is 2.5
+  points for LightGBM and 0.08 points for ridge.
+
+## 2026-12-30: the surviving weather files are archived in provenance/
+
+For release 0.2.0, the 16 revised full-period files (December) and the 16 original
+smoke-window files (October) are committed. The October values can no longer be downloaded,
+and Open-Meteo could revise the December ones again.
+
+- **The manifest is unchanged.** It describes the original snapshot, so the revised checksums
+  were computed from the files and are listed beside the October ones in
+  `provenance/open_meteo_2026_rebuild/README.md`.
+- **The archive does not reproduce the main weather-based results.** They used the full-period
+  October files, which were not kept. The revised files are the inputs to the weather
+  sensitivity check and the rebuilt warehouse used for the ablation.
+- **`weather_drift` reads both sets from `provenance/`**, so it runs from a fresh clone.
+- **`uv.lock` was refreshed with uv 0.10.8**, the version pinned in the Docker image. A newer uv
+  also changed the lock format and two dependency markers.
+
+## 2026-12-30: new export address for the NYSERDA prices
+
+The smoke test on GitHub failed twice because NY Open Data answered HTTP 410 (Gone) for the
+old export address. `export_url` in `config/study.yaml` now points to
+`https://data.ny.gov/api/v3/views/nqur-w4p7/export.csv?accessType=DOWNLOAD`, the address the
+data.gov catalogue lists for the same dataset.
+
+- **The new export quotes its dates**, so the snapshot is now cut with a CSV reader and
+  written in the layout of the October file. The same prices still give the frozen checksum.
+- **The manifest keeps the old address**, because the frozen snapshot was downloaded from it.
+- **The configuration hash changes with the address.** `docs/data_profile.md` and
+  `results/run_log.json` keep the hash of the run that produced them, so a rebuilt
+  `docs/data_profile.md` will show a different one. No study setting changed.

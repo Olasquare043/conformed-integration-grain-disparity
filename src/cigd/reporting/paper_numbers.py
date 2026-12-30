@@ -13,6 +13,8 @@ import duckdb
 import pandas as pd
 
 from cigd.config import REPOSITORY_ROOT, StudyConfig
+from cigd.experiments.weather_sensitivity import changed_conclusions
+from cigd.figures.ablation_figure import ablation_tables_exist
 from cigd.ingest.manifest import read_manifest
 from cigd.run_log import latest_stage_entry
 from cigd.sql_files import load_sql
@@ -165,6 +167,43 @@ def fine_numbers(config: StudyConfig) -> dict[str, Any]:
     }
 
 
+def ablation_numbers(config: StudyConfig) -> dict[str, Any]:
+    """Headline values of the exploratory design ablation."""
+    alignment = read_table(config, "ablation_week_alignment")
+    week_labels: dict[str, Any] = {}
+    for row in alignment.to_dict("records"):
+        scopes = week_labels.setdefault(row["window"], {})
+        scopes.setdefault(row["scope"], {})[row["measure"]] = rounded(row["value"])
+    return {
+        "status": "exploratory",
+        "week_alignment": week_labels,
+        "geography_rollup": records(read_table(config, "ablation_geography_rollup")),
+        "availability_leakage": records(read_table(config, "ablation_availability_leakage")),
+        "nyserda_availability": "no violation by construction: the origin is the label's release",
+        "fuel_label_release": records(read_table(config, "ablation_fuel_label_release")),
+        "apparent_accuracy": records(read_table(config, "ablation_availability_accuracy")),
+    }
+
+
+def sensitivity_numbers(config: StudyConfig) -> dict[str, Any]:
+    """Headline values of the coarse task rerun on the revised weather."""
+    summary = read_table(config, "sensitivity_weather_summary")
+    region_wins = read_table(config, "sensitivity_weather_region_win_changes")
+    control = read_table(config, "sensitivity_weather_control")
+    return {
+        "status": "exploratory sensitivity analysis",
+        "changed_conclusions": changed_conclusions(summary, region_wins),
+        "control_rows_matching": int(control["matches"].sum()),
+        "control_rows": len(control),
+        "comparisons": records(summary),
+        "ridge_alphas": records(read_table(config, "sensitivity_weather_ridge_alpha_changes")),
+        "regions_beating_random_walk": records(region_wins),
+        "exploratory_c2_against_c1": records(
+            read_table(config, "sensitivity_weather_exploratory_c2_against_c1")
+        ),
+    }
+
+
 def machine_dependent_numbers(config: StudyConfig) -> dict[str, Any]:
     """Timings and storage, which change with the machine and the run."""
     build = read_table(config, "integration_build_time_summary")
@@ -194,6 +233,11 @@ def write_paper_numbers(config: StudyConfig) -> dict[str, Any]:
         "fine_task": fine_numbers(config),
         "machine_dependent": machine_dependent_numbers(config),
     }
+    # Exploratory and not part of a default run, so it is added only when its tables exist.
+    if ablation_tables_exist(config):
+        numbers["design_ablation"] = ablation_numbers(config)
+    if (config.tables_dir / "sensitivity_weather_summary.csv").exists():
+        numbers["weather_sensitivity"] = sensitivity_numbers(config)
     path = config.results_dir / "paper_numbers.json"
     path.write_text(json.dumps(numbers, indent=2) + "\n", encoding="utf-8", newline="\n")
     return {"sections": len(numbers) - 1, "path": path.relative_to(REPOSITORY_ROOT).as_posix()}

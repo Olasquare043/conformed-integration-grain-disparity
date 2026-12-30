@@ -3,6 +3,7 @@
 from typing import Any
 
 from cigd.config import StudyConfig
+from cigd.figures.ablation_figure import ablation_tables_exist, draw_design_ablation
 from cigd.figures.concept_figure import draw_concept_figure
 from cigd.figures.draw import FIGURES
 from cigd.figures.paper_figures import PAPER_FIGURES
@@ -20,6 +21,9 @@ def draw_figures(config: StudyConfig) -> dict[str, Any]:
     """
     apply_style()
     drawers = [*FIGURES, *PAPER_FIGURES, draw_concept_figure]
+    # The exploratory ablation is not part of a default run, so its tables may be absent.
+    if ablation_tables_exist(config):
+        drawers.append(draw_design_ablation)
     for draw in drawers:
         draw(config)
         logger.info("drew %s", draw.__name__.removeprefix("draw_"))

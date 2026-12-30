@@ -1,6 +1,6 @@
 [project]
 name = "cigd"
-version = "0.1.0"
+version = "0.2.0"
 description = "Conformed dimensional integration at extreme grain disparity: integration cost and downstream model effect across two New York domains."
 readme = "README.md"
 license = "MIT"
