@@ -312,3 +312,15 @@ and Open-Meteo could revise the December ones again.
 - **`weather_drift` reads both sets from `provenance/`**, so it runs from a fresh clone.
 - **`uv.lock` was refreshed with uv 0.10.8**, the version pinned in the Docker image. A newer uv
   also changed the lock format and two dependency markers.
+
+## 2026-12-30: new export address for the NYSERDA prices
+
+The smoke test on GitHub failed twice because NY Open Data answered HTTP 410 (Gone) for the
+old export address. `export_url` in `config/study.yaml` now points to
+`https://data.ny.gov/api/v3/views/nqur-w4p7/export.csv?accessType=DOWNLOAD`, the address the
+data.gov catalogue lists for the same dataset.
+
+- **The manifest keeps the old address**, because the frozen snapshot was downloaded from it.
+- **The configuration hash changes with the address.** `docs/data_profile.md` and
+  `results/run_log.json` keep the hash of the run that produced them, so a rebuilt
+  `docs/data_profile.md` will show a different one. No study setting changed.

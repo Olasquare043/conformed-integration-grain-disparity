@@ -116,7 +116,7 @@ sources:
     url: https://d37ci6vzurychx.cloudfront.net/misc/taxi_zones.zip
   nyserda_gasoline:
     dataset_id: nqur-w4p7
-    export_url: https://data.ny.gov/api/views/nqur-w4p7/rows.csv?accessType=DOWNLOAD
+    export_url: https://data.ny.gov/api/v3/views/nqur-w4p7/export.csv?accessType=DOWNLOAD
   eia_gasoline:
     api_url: https://api.eia.gov/v2/petroleum/pri/gnd/data/
     # Weekly regular gasoline, all formulations, retail, dollars per gallon.

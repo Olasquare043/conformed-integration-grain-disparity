@@ -12,7 +12,7 @@ read the publisher's own terms before reusing the data.
 | NYC TLC Yellow Taxi trip records | Fine-grain domain (one row per trip) | NYC Taxi and Limousine Commission, monthly Parquet files listed on the [TLC Trip Record Data page](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page) | Public data published by the City of New York, subject to the [NYC terms of use](https://www.nyc.gov/home/terms-of-use.page) |
 | NYC TLC taxi zone lookup | Lowest level of the geography dimension | Same TLC page | Same as above |
 | NYC TLC High Volume FHV trips (optional, off by default) | Larger grain ratio sensitivity check | Same TLC page | Same as above |
-| Gasoline Retail Prices Weekly Average by Region: Beginning January 2017 | Coarse-grain domain (one region per week) | NYSERDA on NY Open Data, dataset [`nqur-w4p7`](https://data.ny.gov/d/nqur-w4p7), Socrata export endpoint. NYSERDA averages AAA Daily Fuel Gauge prices | Open NY terms of use, linked from the dataset page |
+| Gasoline Retail Prices Weekly Average by Region: Beginning January 2017 | Coarse-grain domain (one region per week) | NYSERDA on NY Open Data, dataset [`nqur-w4p7`](https://data.ny.gov/d/nqur-w4p7), [CSV export](https://data.ny.gov/api/v3/views/nqur-w4p7/export.csv?accessType=DOWNLOAD). NYSERDA averages AAA Daily Fuel Gauge prices | Open NY terms of use, linked from the dataset page |
 | EIA weekly retail regular gasoline prices (New York State, Central Atlantic PADD 1B) | Cross-check of the NYSERDA panel only, never a model input | U.S. Energy Information Administration, [API v2](https://www.eia.gov/opendata/), needs a free key in `EIA_API_KEY` | U.S. government data; see [EIA copyright and reuse](https://www.eia.gov/about/copyrights_reuse.php) |
 | Open-Meteo historical weather | Daily weather per metro region | [Open-Meteo archive API](https://open-meteo.com/en/docs/historical-weather-api) | [CC BY 4.0](https://open-meteo.com/en/license), attribution to Open-Meteo required |
 
@@ -30,6 +30,11 @@ read the publisher's own terms before reusing the data.
   The study therefore fixes a `data_cutoff_date` in `config/study.yaml`, filters
   every analysis to it, and compares each download's checksum with the
   committed manifest.
+- NY Open Data's old export address for the NYSERDA panel
+  (`https://data.ny.gov/api/views/nqur-w4p7/rows.csv?accessType=DOWNLOAD`) answered
+  HTTP 410 (Gone) on 2026-12-30. The pipeline now uses the address in the table above,
+  which the data.gov catalogue lists for the same dataset. The manifest keeps the old
+  address, because the October 2026 snapshot was downloaded from it.
 - data.ny.gov refused every request from the network this pipeline was first
   developed on (HTTP 403 from the Socrata front end), while the other sources
   answered normally. If `make check-sources` reports a 403 for
