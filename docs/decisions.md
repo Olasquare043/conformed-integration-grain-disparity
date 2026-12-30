@@ -320,6 +320,8 @@ old export address. `export_url` in `config/study.yaml` now points to
 `https://data.ny.gov/api/v3/views/nqur-w4p7/export.csv?accessType=DOWNLOAD`, the address the
 data.gov catalogue lists for the same dataset.
 
+- **The new export quotes its dates**, so the snapshot is now cut with a CSV reader and
+  written in the layout of the October file. The same prices still give the frozen checksum.
 - **The manifest keeps the old address**, because the frozen snapshot was downloaded from it.
 - **The configuration hash changes with the address.** `docs/data_profile.md` and
   `results/run_log.json` keep the hash of the run that produced them, so a rebuilt

@@ -1,5 +1,6 @@
 """Download the NYSERDA weekly regional gasoline price panel from NY Open Data."""
 
+import csv
 from datetime import date, datetime
 from pathlib import Path
 
@@ -31,20 +32,22 @@ def snapshot_path(config: StudyConfig) -> Path:
     return config.raw_dir / SOURCE / file_name
 
 
-def parse_week_date(csv_line: str) -> date:
-    """Read the week date from the first field of one export line."""
-    date_text = csv_line.split(",", 1)[0]
+def parse_week_date(date_text: str) -> date:
+    """Read the week date from the first field of one export row."""
     return datetime.strptime(date_text, EXPORT_DATE_FORMAT).date()
 
 
 def write_cutoff_snapshot(source_file: Path, snapshot_file_path: Path, cutoff: date) -> None:
-    """Copy the header and every week on or before the cutoff, byte for byte."""
-    with source_file.open(encoding="utf-8", newline="") as export_file:
-        header, *week_lines = export_file.readlines()
-    kept_lines = [line for line in week_lines if parse_week_date(line) <= cutoff]
+    """Copy the header and every week on or before the cutoff, values unchanged.
+
+    The snapshot always has the layout of the frozen October 2026 file (no quotes, LF line
+    endings, no byte-order mark), so the same prices give the same checksum.
+    """
+    with source_file.open(encoding="utf-8-sig", newline="") as export_file:
+        header, *week_rows = csv.reader(export_file)
+    kept_rows = [row for row in week_rows if parse_week_date(row[0]) <= cutoff]
     with snapshot_file_path.open("w", encoding="utf-8", newline="") as snapshot_file:
-        snapshot_file.write(header)
-        snapshot_file.writelines(kept_lines)
+        csv.writer(snapshot_file, lineterminator="\n").writerows([header, *kept_rows])
 
 
 def download_nyserda(config: StudyConfig, session: requests.Session) -> list[DownloadOutcome]:

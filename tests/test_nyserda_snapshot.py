@@ -1,4 +1,4 @@
-"""The NYSERDA cutoff snapshot keeps exact bytes and rejects a changed export layout."""
+"""The NYSERDA cutoff snapshot keeps every value and rejects a changed export layout."""
 
 from dataclasses import replace
 from datetime import date
@@ -9,23 +9,23 @@ import pytest
 from cigd.config import load_config
 from cigd.ingest.nyserda import read_price_panel, snapshot_path, write_cutoff_snapshot
 
-EXPORT_LINES = [
-    "Date,Value\r\n",
-    "01/15/2024,3.10\r\n",
-    "01/08/2024,3.05\r\n",
-    "01/01/2024,\r\n",
-]
+PLAIN_EXPORT = "Date,Value\n01/15/2024,3.10\n01/08/2024,3.05\n01/01/2024,\n"
+QUOTED_EXPORT = '"Date","Value"\n"01/15/2024","3.10"\n"01/08/2024","3.05"\n"01/01/2024",""\n'
 
 
-def test_snapshot_keeps_weeks_up_to_cutoff_byte_for_byte(tmp_path: Path) -> None:
+@pytest.mark.parametrize("text", [PLAIN_EXPORT, QUOTED_EXPORT])
+@pytest.mark.parametrize("line_ending", ["\n", "\r\n"])
+@pytest.mark.parametrize("encoding", ["utf-8", "utf-8-sig"])
+def test_snapshot_is_the_same_for_every_export_layout(
+    tmp_path: Path, text: str, line_ending: str, encoding: str
+) -> None:
     export = tmp_path / "export.csv"
-    export.write_bytes("".join(EXPORT_LINES).encode("utf-8"))
+    export.write_bytes(text.replace("\n", line_ending).encode(encoding))
     snapshot = tmp_path / "snapshot.csv"
 
     write_cutoff_snapshot(export, snapshot, cutoff=date(2024, 1, 8))
 
-    expected = EXPORT_LINES[0] + EXPORT_LINES[2] + EXPORT_LINES[3]
-    assert snapshot.read_bytes() == expected.encode("utf-8")
+    assert snapshot.read_bytes() == b"Date,Value\n01/08/2024,3.05\n01/01/2024,\n"
 
 
 def test_changed_export_columns_stop_the_run(tmp_path: Path) -> None:

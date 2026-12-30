@@ -100,6 +100,10 @@ uv run python -m cigd experiments --experiment weather_sensitivity
 
 If `CIGD_DATA_DIR` is set, use that folder instead of `data`.
 
+A fresh rebuild also writes a different configuration hash into `docs/data_profile.md`,
+because the NYSERDA download address changed; that change makes `make verify` flag that one
+file and nothing else, separately from the outputs that differ because of the revised weather.
+
 ## Runtime and disk space
 
 These figures come from the clean-room reproduction (see `docs/decisions.md`): a
